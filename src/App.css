@@ -7,6 +7,11 @@ header { margin: 26px 0 32px; }
 .eyebrow { color: #b45f3d; font-size: 12px; font-weight: 800; letter-spacing: .16em; }
 h1 { margin: 8px 0; color: #183f3b; font-family: Georgia, serif; font-size: clamp(36px, 7vw, 58px); line-height: 1; }
 header p, .empty-state { color: #657272; }
+.overview { margin: -8px 0 28px; padding: 18px; border-radius: 16px; background: #eef4f2; color: #36504e; }
+.overview-main { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid #d7e2df; }
+.overview-main strong { color: #183f3b; }
+.overview-main span { color: #657272; font-size: 14px; }
+.overview-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding-top: 14px; font-size: 13px; line-height: 1.4; }
 form { display: flex; gap: 10px; }
 form input { flex: 1; min-width: 0; border: 1px solid #cdd8d6; border-radius: 12px; padding: 14px 16px; background: white; color: #203534; }
 form button, .task-list button { border: 0; border-radius: 12px; padding: 0 18px; background: #b45f3d; color: white; font-weight: 700; cursor: pointer; }
@@ -16,4 +21,4 @@ form button, .task-list button { border: 0; border-radius: 12px; padding: 0 18px
 .task-list label { display: flex; align-items: center; gap: 10px; color: #203534; }
 .task-list button { padding: 7px 10px; background: transparent; color: #b45f3d; }
 .completed { color: #8a9695; text-decoration: line-through; }
-@media (max-width: 560px) { .todo-card { min-height: 580px; padding: 24px; } form { flex-direction: column; } form button { padding: 14px; } }
+@media (max-width: 560px) { .todo-card { min-height: 580px; padding: 24px; } .overview-main { flex-direction: column; } .overview-stats { grid-template-columns: 1fr; } form { flex-direction: column; } form button { padding: 14px; } }

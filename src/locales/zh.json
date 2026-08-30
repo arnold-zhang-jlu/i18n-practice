@@ -7,5 +7,10 @@
   "deleteTask": "删除",
   "languageLabel": "界面语言",
   "chinese": "中文",
-  "english": "English"
+  "english": "English",
+  "welcomeUser": "你好，{{name}}",
+  "taskCount_other": "共 {{count}} 项任务",
+  "todayValue": "今天是 {{date}}",
+  "focusValue": "本周专注目标：{{value}} 分钟",
+  "budgetValue": "今日预算：{{amount}}"
 }

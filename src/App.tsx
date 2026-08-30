@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLanguage } from './LanguageContext'
+import { formatCurrency, formatDate, formatNumber } from './formatters'
 import './App.css'
 
 type Task = { id: number; title: string; completed: boolean }
@@ -48,10 +49,22 @@ function App() {
         </div>
 
         <header>
-          <span className="eyebrow">i18n · STEP 02</span>
+          <span className="eyebrow">i18n · STEP 03</span>
           <h1>{t('appTitle')}</h1>
           <p>{t('appDescription')}</p>
         </header>
+
+        <section className="overview" aria-label={t('welcomeUser', { name: 'Alex' })}>
+          <div className="overview-main">
+            <strong>{t('welcomeUser', { name: 'Alex' })}</strong>
+            <span>{t('todayValue', { date: formatDate(new Date(), language) })}</span>
+          </div>
+          <div className="overview-stats">
+            <span>{t('taskCount', { count: tasks.length })}</span>
+            <span>{t('focusValue', { value: formatNumber(12500, language) })}</span>
+            <span>{t('budgetValue', { amount: formatCurrency(1234.5, language) })}</span>
+          </div>
+        </section>
 
         <form onSubmit={addTask}>
           <input aria-label={t('inputPlaceholder')} onChange={(event) => setDraft(event.target.value)} placeholder={t('inputPlaceholder')} value={draft} />
