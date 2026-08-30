@@ -5,13 +5,6 @@
   "addTask": "Add task",
   "emptyState": "No tasks yet. Add your first one.",
   "deleteTask": "Delete",
-  "languageLabel": "Interface language",
-  "chinese": "中文",
-  "english": "English",
-  "welcomeUser": "Welcome, {{name}}",
   "taskCount_one": "{{count}} task in total",
-  "taskCount_other": "{{count}} tasks in total",
-  "todayValue": "Today is {{date}}",
-  "focusValue": "Weekly focus goal: {{value}} minutes",
-  "budgetValue": "Today's budget: {{amount}}"
+  "taskCount_other": "{{count}} tasks in total"
 }

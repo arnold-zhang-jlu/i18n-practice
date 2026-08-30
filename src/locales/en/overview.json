@@ -1,0 +1,6 @@
+{
+  "welcomeUser": "Welcome, {{name}}",
+  "todayValue": "Today is {{date}}",
+  "focusValue": "Weekly focus goal: {{value}} minutes",
+  "budgetValue": "Today's budget: {{amount}}"
+}

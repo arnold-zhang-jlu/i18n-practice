@@ -8,7 +8,7 @@ import './App.css'
 type Task = { id: number; title: string; completed: boolean }
 
 function App() {
-  const { t } = useTranslation()
+  const { t } = useTranslation(['common', 'todo', 'overview'])
   const { language, changeLanguage } = useLanguage()
   const [draft, setDraft] = useState('')
   const [tasks, setTasks] = useState<Task[]>([])
@@ -39,40 +39,40 @@ function App() {
   return (
     <main className="app-shell">
       <section className="todo-card">
-        <div className="language-switcher" aria-label={t('languageLabel')}>
+        <div className="language-switcher" aria-label={t('common:languageLabel')}>
           <button className={language === 'zh' ? 'active' : ''} onClick={() => changeLanguage('zh')} type="button">
-            {t('chinese')}
+            {t('common:chinese')}
           </button>
           <button className={language === 'en' ? 'active' : ''} onClick={() => changeLanguage('en')} type="button">
-            {t('english')}
+            {t('common:english')}
           </button>
         </div>
 
         <header>
-          <span className="eyebrow">i18n · STEP 03</span>
-          <h1>{t('appTitle')}</h1>
-          <p>{t('appDescription')}</p>
+          <span className="eyebrow">i18n · STEP 04</span>
+          <h1>{t('todo:appTitle')}</h1>
+          <p>{t('todo:appDescription')}</p>
         </header>
 
-        <section className="overview" aria-label={t('welcomeUser', { name: 'Alex' })}>
+        <section className="overview" aria-label={t('overview:welcomeUser', { name: 'Alex' })}>
           <div className="overview-main">
-            <strong>{t('welcomeUser', { name: 'Alex' })}</strong>
-            <span>{t('todayValue', { date: formatDate(new Date(), language) })}</span>
+            <strong>{t('overview:welcomeUser', { name: 'Alex' })}</strong>
+            <span>{t('overview:todayValue', { date: formatDate(new Date(), language) })}</span>
           </div>
           <div className="overview-stats">
-            <span>{t('taskCount', { count: tasks.length })}</span>
-            <span>{t('focusValue', { value: formatNumber(12500, language) })}</span>
-            <span>{t('budgetValue', { amount: formatCurrency(1234.5, language) })}</span>
+            <span>{t('todo:taskCount', { count: tasks.length })}</span>
+            <span>{t('overview:focusValue', { value: formatNumber(12500, language) })}</span>
+            <span>{t('overview:budgetValue', { amount: formatCurrency(1234.5, language) })}</span>
           </div>
         </section>
 
         <form onSubmit={addTask}>
-          <input aria-label={t('inputPlaceholder')} onChange={(event) => setDraft(event.target.value)} placeholder={t('inputPlaceholder')} value={draft} />
-          <button type="submit">{t('addTask')}</button>
+          <input aria-label={t('todo:inputPlaceholder')} onChange={(event) => setDraft(event.target.value)} placeholder={t('todo:inputPlaceholder')} value={draft} />
+          <button type="submit">{t('todo:addTask')}</button>
         </form>
 
         {tasks.length === 0 ? (
-          <p className="empty-state">{t('emptyState')}</p>
+          <p className="empty-state">{t('todo:emptyState')}</p>
         ) : (
           <ul className="task-list">
             {tasks.map((task) => (
@@ -81,7 +81,7 @@ function App() {
                   <input checked={task.completed} onChange={() => toggleTask(task.id)} type="checkbox" />
                   <span className={task.completed ? 'completed' : ''}>{task.title}</span>
                 </label>
-                <button onClick={() => deleteTask(task.id)} type="button">{t('deleteTask')}</button>
+                <button onClick={() => deleteTask(task.id)} type="button">{t('todo:deleteTask')}</button>
               </li>
             ))}
           </ul>

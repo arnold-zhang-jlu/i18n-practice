@@ -1,0 +1,9 @@
+{
+  "appTitle": "今日清单",
+  "appDescription": "把今天最重要的事情记下来。",
+  "inputPlaceholder": "例如：学习 React 国际化",
+  "addTask": "添加任务",
+  "emptyState": "还没有任务，先添加一条吧。",
+  "deleteTask": "删除",
+  "taskCount_other": "共 {{count}} 项任务"
+}
