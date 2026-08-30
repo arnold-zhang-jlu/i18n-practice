@@ -1,0 +1,11 @@
+{
+  "appTitle": "Today's List",
+  "appDescription": "Write down what matters most today.",
+  "inputPlaceholder": "For example: Learn React internationalization",
+  "addTask": "Add task",
+  "emptyState": "No tasks yet. Add your first one.",
+  "deleteTask": "Delete",
+  "languageLabel": "Interface language",
+  "chinese": "中文",
+  "english": "English"
+}
