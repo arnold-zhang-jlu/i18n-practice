@@ -1,4 +1,4 @@
-name: Frontend CI
+name: Frontend CI/CD
 
 # main 更新、向 main 提交 PR、手动触发时执行。
 on:
@@ -12,10 +12,10 @@ on:
 permissions:
   contents: read
 
-# 同一分支/PR 有新提交时，取消还没完成的旧检查。
+# PR 新提交取消旧检查；main 发布不中途取消。
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   check-and-build:
@@ -54,3 +54,36 @@ jobs:
           path: dist/
           if-no-files-found: error
           retention-days: 7
+
+      # Pages 需要专用格式的产物；仅 main 的非 PR 运行准备发布。
+      - name: Upload Pages artifact
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist/
+
+  deploy:
+    name: Deploy to GitHub Pages
+    # 等检查、构建和产物上传全部成功后才部署。
+    needs: check-and-build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    # 只有部署任务获得发布权限，构建任务保持只读。
+    permissions:
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Configure Pages
+        uses: actions/configure-pages@v6
+
+      # 直接发布本次 build 上传的 github-pages 产物，不重新构建。
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
